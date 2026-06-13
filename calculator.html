@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آلة حاسبة</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0a0a0f;
+      font-family: Tahoma, sans-serif;
+    }
+    .calc {
+      background: #1a1a2e;
+      border-radius: 24px;
+      padding: 24px;
+      width: 320px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .screen {
+      background: #0a0a0f;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .screen .history {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+    .screen .result {
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-family: Tahoma, sans-serif;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+    button:active { transform: scale(0.94); opacity: 0.8; }
+    .btn-num {
+      background: #2a2a3e;
+      color: #ffffff;
+    }
+    .btn-op {
+      background: #e94560;
+      color: #ffffff;
+    }
+    .btn-eq {
+      background: linear-gradient(135deg, #e94560, #9b59b6);
+      color: #ffffff;
+    }
+    .btn-clear {
+      background: #3a3a5e;
+      color: #ffffff;
+    }
+    .span2 { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <div class="screen">
+      <div class="history" id="history"></div>
+      <div class="result" id="result">0</div>
+    </div>
+    <div class="buttons">
+      <button class="btn-clear span2" onclick="clearAll()">مسح</button>
+      <button class="btn-clear" onclick="deleteLast()">⌫</button>
+      <button class="btn-op" onclick="input('/')">÷</button>
+
+      <button class="btn-num" onclick="input('7')">7</button>
+      <button class="btn-num" onclick="input('8')">8</button>
+      <button class="btn-num" onclick="input('9')">9</button>
+      <button class="btn-op" onclick="input('*')">×</button>
+
+      <button class="btn-num" onclick="input('4')">4</button>
+      <button class="btn-num" onclick="input('5')">5</button>
+      <button class="btn-num" onclick="input('6')">6</button>
+      <button class="btn-op" onclick="input('-')">−</button>
+
+      <button class="btn-num" onclick="input('1')">1</button>
+      <button class="btn-num" onclick="input('2')">2</button>
+      <button class="btn-num" onclick="input('3')">3</button>
+      <button class="btn-op" onclick="input('+')">+</button>
+
+      <button class="btn-num span2" onclick="input('0')">0</button>
+      <button class="btn-num" onclick="input('.')">.</button>
+      <button class="btn-eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    var expression = '';
+
+    function input(val) {
+      if (expression === '0') expression = '';
+      expression += val;
+      document.getElementById('result').textContent = expression;
+    }
+
+    function clearAll() {
+      expression = '';
+      document.getElementById('result').textContent = '0';
+      document.getElementById('history').textContent = '';
+    }
+
+    function deleteLast() {
+      expression = expression.slice(0, -1);
+      document.getElementById('result').textContent = expression || '0';
+    }
+
+    function calculate() {
+      try {
+        var res = eval(expression);
+        document.getElementById('history').textContent = expression + ' =';
+        expression = String(res);
+        document.getElementById('result').textContent = expression;
+      } catch(e) {
+        document.getElementById('result').textContent = 'خطأ';
+        expression = '';
+      }
+    }
+  </script>
+</body>
+</html>
